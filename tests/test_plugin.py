@@ -77,7 +77,35 @@ class Hook(unittest.TestCase):
         self.assert_ask(self.run_hook(data, path=str(self.root)))
 
 
+def columns(text):
+    section = text.partition('Columns:\n')[2].partition('\n\n')[0]
+    return set(re.findall(r'^ - (\w+)', section, re.M))
+
+
+def flags(text):
+    # Removal notices and examples also mention flags.
+    return set(re.findall(r'^ +(?:-\w, )?(--[\w-]+)', text, re.M))
+
+
 class Documentation(unittest.TestCase):
+    def test_http_timeout_preference(self):
+        for page in (ROOT / 'skills/hcloud-setup/SKILL.md', MANUAL / 'hcloud_config.md'):
+            with self.subTest(page=page.name):
+                table = page.read_text().replace('`', '').replace(r'\_', '_')
+                self.assertRegex(table, r'(?m)^\| http-timeout \| [^|]+ \| duration \| http_timeout \| HCLOUD_HTTP_TIMEOUT \|')
+
+    def test_skill_columns(self):
+        for skill in (ROOT / 'skills').glob('*/SKILL.md'):
+            command = None
+            for line in skill.read_text().splitlines():
+                if line.startswith('hcloud '):
+                    command = line.split(' [')[0].replace(' ', '_')
+                if line.startswith('Columns: '):
+                    with self.subTest(skill=skill.parent.name, command=command):
+                        page = MANUAL / f'{command}.md'
+                        listed = line.removeprefix('Columns: ').replace('`', '').split(', ')
+                        self.assertEqual(set(listed), columns(page.read_text()))
+
     def test_manifests(self):
         plugin, = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())['plugins']
         manifest = json.loads((ROOT / '.claude-plugin/plugin.json').read_text())
@@ -105,14 +133,21 @@ class Documentation(unittest.TestCase):
         cli = shutil.which('hcloud')
         self.assertIsNotNone(cli)
         env = {'HOME': '/var/empty', 'HCLOUD_CONFIG': os.devnull}
-        global_flags = set(re.findall(r'--[a-z0-9-]+', (MANUAL / 'hcloud.md').read_text()))
-        for page in sorted(MANUAL.glob('*.md')):
-            with self.subTest(page=page.name):
-                parts = page.stem.split('_')[1:]
+        pages = {p.stem for p in MANUAL.glob('*.md')}
+        commands = {'hcloud'}
+        for name in sorted(pages):
+            with self.subTest(page=name):
+                parts = name.split('_')[1:]
                 help_text = subprocess.check_output([cli, 'help', *parts], env=env, text=True, timeout=5)
+                manual = (MANUAL / f'{name}.md').read_text()
                 self.assertIn('Usage:', help_text)
-                flags = set(re.findall(r'--[a-z0-9-]+', help_text))
-                self.assertFalse(flags - global_flags - set(re.findall(r'--[a-z0-9-]+', page.read_text())))
-                commands = help_text.partition('Available Commands:')[2].partition('Flags:')[0]
-                for child in re.findall(r'^  ([a-z0-9-]+) +[A-Za-z]', commands, re.M):
-                    self.assertTrue((MANUAL / f'{page.stem}_{child}.md').exists(), child)
+                self.assertEqual(flags(manual), flags(help_text))
+                self.assertEqual(columns(manual), columns(help_text))
+
+                # Cobra groups children under headings such as Resources and Members.
+                usage = help_text.partition('Usage:')[2].partition('Flags:')[0]
+                if '[command]' in usage:
+                    for child in re.findall(r'^  ([a-z0-9-]+) +\S', usage, re.M):
+                        if child not in ('hcloud', 'help'):
+                            commands.add(f'{name}_{child}')
+        self.assertEqual(pages, commands)

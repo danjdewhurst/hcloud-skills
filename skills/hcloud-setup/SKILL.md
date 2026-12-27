@@ -297,6 +297,7 @@ These keys can be used with `set`, `unset`, `add`, and `remove`:
 | `default-ssh-keys` | Default SSH Keys for new Servers and Storage Boxes | string list | `default_ssh_keys` | `HCLOUD_DEFAULT_SSH_KEYS` |
 | `endpoint` | Hetzner Cloud API endpoint | string | `endpoint` | `HCLOUD_ENDPOINT` |
 | `hetzner-endpoint` | Hetzner API endpoint | string | `hetzner_endpoint` | `HETZNER_ENDPOINT` |
+| `http-timeout` | HTTP request timeout (default `0` disables it) | duration | `http_timeout` | `HCLOUD_HTTP_TIMEOUT` |
 | `no-experimental-warnings` | Suppress experimental warnings | boolean | `no_experimental_warnings` | `HCLOUD_NO_EXPERIMENTAL_WARNINGS` |
 | `poll-interval` | Polling interval for action progress | duration | `poll_interval` | `HCLOUD_POLL_INTERVAL` |
 | `quiet` | Only print error messages | boolean | `quiet` | `HCLOUD_QUIET` |

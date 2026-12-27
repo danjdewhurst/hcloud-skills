@@ -9,21 +9,22 @@ For more details, see the documentation for Zones https://docs.hetzner.cloud/ref
 ### Options
 
 ```
-  -h, --help   help for zone
+  -h, --help[=true|false]   help for zone
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string              Config file path (default "~/.config/hcloud/cli.toml")
-      --context string             Currently active context
-      --debug                      Enable debug output
-      --debug-file string          File to write debug output to
-      --endpoint string            Hetzner Cloud API endpoint (default "https://api.hetzner.cloud/v1")
-      --hetzner-endpoint string    Hetzner API endpoint (default "https://api.hetzner.com/v1")
-      --no-experimental-warnings   If true, experimental warnings are not shown
-      --poll-interval duration     Interval at which to poll information, for example action progress (default 500ms)
-      --quiet                      If true, only print error messages
+      --config string                           Config file path (default "~/.config/hcloud/cli.toml")
+      --context string                          Currently active context
+      --debug[=true|false]                      Enable debug output
+      --debug-file string                       File to write debug output to
+      --endpoint string                         Hetzner Cloud API endpoint (default "https://api.hetzner.cloud/v1")
+      --hetzner-endpoint string                 Hetzner API endpoint (default "https://api.hetzner.com/v1")
+      --http-timeout duration                   Timeout for HTTP requests (default 0 = no timeout)
+      --no-experimental-warnings[=true|false]   If true, experimental warnings are not shown
+      --poll-interval duration                  Interval at which to poll information, for example action progress (default 500ms)
+      --quiet[=true|false]                      If true, only print error messages
 ```
 
 ### SEE ALSO
@@ -45,4 +46,3 @@ For more details, see the documentation for Zones https://docs.hetzner.cloud/ref
 * [hcloud zone remove-records](hcloud_zone_remove-records.md)	 - Remove records from a Zone RRSet.
 * [hcloud zone rrset](hcloud_zone_rrset.md)	 - Manage Zone RRSets (records)
 * [hcloud zone set-records](hcloud_zone_set-records.md)	 - Set the records of a Zone RRSet
-

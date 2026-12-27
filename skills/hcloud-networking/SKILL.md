@@ -36,6 +36,16 @@ Columns: `id`, `name`, `ip_range`, `servers`, `age`, `created`, `labels`, `prote
 | `-s, --sort` | Sort results |
 | `-o, --output` | Output options: `noheader\|columns=...\|json\|yaml` |
 
+### List Network Members
+
+```
+hcloud network list-members [options] <network>
+```
+
+Columns: `alias_ips`, `id`, `ip`, `status`, `subnet`, `type`
+
+Filter with `--type`, `--subnet`, `--status` or `--selector`. Use `--sort` to order results and `-o json` for scripts.
+
 ### Describe a Network
 
 ```
@@ -362,7 +372,7 @@ hcloud primary-ip create --type <ipv4|ipv6> --name <name>
 | `--enable-protection` | Enable protection: `delete` |
 | `-o, --output` | Output options: `json\|yaml` |
 
-> **Note:** The `--datacenter` flag is deprecated. Use `--location` or `--assignee-id` instead.
+> **Note:** The CLI removed `--datacenter`. Use `--location` or `--assignee-id` instead.
 
 ### List Primary IPs
 
@@ -649,7 +659,7 @@ hcloud load-balancer remove-label <load-balancer> (--all | <key>...)
 hcloud load-balancer-type list
 ```
 
-Columns: `id`, `name`, `description`, `max_connections`, `max_services`, `max_targets`, `max_assigned_certificates`
+Columns: `id`, `name`, `description`, `max_connections`, `max_services`, `max_targets`, `max_assigned_certificates`, `deprecated`
 
 | Flag | Description |
 |------|-------------|

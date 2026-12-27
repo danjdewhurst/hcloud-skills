@@ -1,6 +1,6 @@
 # <img src="assets/hcloud.svg" alt="hcloud agent skills" width="100%">
 
-**Seven agent skills for Hetzner Cloud.** Give your coding agent the commands, flags and examples it needs to work with the [`hcloud` CLI](https://github.com/hetznercloud/cli). The repository includes 263 manual pages for `hcloud` v1.72.1.
+**Seven agent skills for Hetzner Cloud.** Give your coding agent the commands, flags and examples it needs to work with the [`hcloud` CLI](https://github.com/hetznercloud/cli). The repository includes 284 manual pages for `hcloud` v1.72.1.
 
 [Quick start](#quick-start) · [Install for Codex](#install-for-codex) · [Example prompts](#example-prompts) · [Skills](#skills) · [Workflows](#workflows) · [CLI manual](docs/reference/manual/hcloud.md)
 
@@ -71,7 +71,7 @@ Start a new Codex CLI session and type `$hcloud` to see the available skills. Se
 | [Storage](skills/hcloud-storage/SKILL.md) | Volumes, Storage Boxes, subaccounts and snapshots |
 | [DNS](skills/hcloud-dns/SKILL.md) | Zones, record sets, TTLs and zone file imports and exports |
 | [Security](skills/hcloud-security/SKILL.md) | SSH keys, TLS certificates, resource protection and reverse DNS |
-| [Reference](skills/hcloud-reference/SKILL.md) | Index to 263 bundled [CLI manual pages](docs/reference/manual/) for local lookups |
+| [Reference](skills/hcloud-reference/SKILL.md) | Index to 284 bundled [CLI manual pages](docs/reference/manual/) for local lookups |
 
 ## Workflows
 
@@ -120,7 +120,7 @@ shellcheck hooks/scripts/*.sh
 python3 -B -m unittest discover -s tests
 ```
 
-For a release, install hcloud v1.72.1 and run `CHECK_HCLOUD_HELP=1 python3 -B -m unittest discover -s tests` to compare the index and flags with local CLI help. The tests use dummy inputs and make no cloud requests.
+CI checks the manual against a checksum-pinned hcloud v1.72.1 binary. To repeat this locally, install that version and run `CHECK_HCLOUD_HELP=1 python3 -B -m unittest discover -s tests` to compare commands, flags and output columns with local CLI help. The tests use dummy inputs and make no cloud requests.
 
 ---
 

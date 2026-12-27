@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="284" viewBox="0 0 1080 284" role="img" aria-labelledby="title">
+  <title id="title">hcloud agent skills</title>
+  <defs>
+    <linearGradient id="bg">
+      <stop stop-color="#101522"/>
+      <stop offset="1" stop-color="#1c2439"/>
+    </linearGradient>
+    <linearGradient id="red" x2="1" y2="1">
+      <stop stop-color="#ff655d"/>
+      <stop offset="1" stop-color="#da0937"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 0 80 40M80 0 0 40" fill="none" stroke="#99afd7" opacity=".12"/>
+    </pattern>
+    <g id="tray" stroke-linejoin="round">
+      <path d="M-116 0V30L0 88 116 30V0" fill="#101828" stroke="#7987a6"/>
+      <path d="M-116 0 0 58V88L-116 30Z" fill="#34415b"/>
+      <path d="M-116 0 0 -58 116 0 0 58Z" fill="#52607b" stroke="#a4b2ca"/>
+      <path d="M-98 24l34 17" stroke="#a4b2ca" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-29" cy="59" r="3" fill="#fff"/>
+      <circle cx="-18" cy="64.5" r="3" fill="#ff666d"/>
+      <path d="M18 64l80 -40" stroke="#495876" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect width="1080" height="284" rx="18" fill="url(#bg)"/>
+  <rect x="480" width="600" height="284" rx="18" fill="url(#grid)"/>
+  <g fill="none" stroke="#8497b9" stroke-width="2">
+    <path d="M840 180 600 60 520 100M840 180 1040 80 1080 100M840 180 680 260 600 220M840 180 1040 280"/>
+    <path d="M560 160 640 200 840 100 1000 20" stroke="#ff505c"/>
+    <g fill="#192035" stroke-width="3">
+      <circle cx="520" cy="100" r="6"/><circle cx="600" cy="220" r="6"/>
+      <circle cx="1040" cy="80" r="6"/><circle cx="1000" cy="260" r="6"/>
+      <circle cx="560" cy="160" r="6" stroke="#ff505c"/><circle cx="1000" cy="20" r="6" stroke="#ff505c"/>
+    </g>
+  </g>
+  <use href="#tray" x="840" y="174"/>
+  <use href="#tray" x="840" y="128"/>
+  <use href="#tray" x="840" y="82"/>
+  <path d="M724 82 840 24 956 82 840 140Z" fill="url(#red)" stroke="#ff8184"/>
+  <path d="M798 80l34 -2 -4 18M842 100l34 -17" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif">
+    <text x="56" y="157" font-size="115" font-weight="700" letter-spacing="-5" fill="#fff">hcloud<tspan fill="#ff505c">.</tspan></text>
+    <text x="62" y="214" font-size="34" fill="#c4cee3">Agent skills</text>
+  </g>
+</svg>

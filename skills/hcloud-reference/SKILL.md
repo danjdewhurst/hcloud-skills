@@ -9,7 +9,7 @@ The bundled command index targets hcloud v1.72.1. Check hcloud.md for global fla
 
 ## Reference Manual
 
-Location: `${CLAUDE_PLUGIN_ROOT}/docs/reference/manual/`
+Location: [`docs/reference/manual/`](../../docs/reference/manual/)
 
 File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_create.md`)
 
@@ -408,7 +408,7 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 
 ## Tutorials
 
-Location: `${CLAUDE_PLUGIN_ROOT}/docs/tutorials/`
+Location: [`docs/tutorials/`](../../docs/tutorials/)
 
 | Tutorial | File |
 |----------|------|
@@ -417,7 +417,7 @@ Location: `${CLAUDE_PLUGIN_ROOT}/docs/tutorials/`
 
 ## Guides
 
-Location: `${CLAUDE_PLUGIN_ROOT}/docs/guides/`
+Location: [`docs/guides/`](../../docs/guides/)
 
 | Guide | File |
 |-------|------|

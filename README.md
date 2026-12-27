@@ -1,146 +1,117 @@
-# hcloud for Claude Code
+# <img src="assets/hcloud.svg" alt="hcloud agent skills" width="100%">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-blueviolet)](https://docs.anthropic.com/en/docs/claude-code)
-[![Hetzner Cloud](https://img.shields.io/badge/Hetzner-Cloud-d50c2d)](https://www.hetzner.com/cloud)
+**Seven agent skills for Hetzner Cloud.** Give your coding agent the commands, flags and examples it needs to work with the [`hcloud` CLI](https://github.com/hetznercloud/cli). The repository includes 263 manual pages for `hcloud` v1.72.1.
 
-A **Claude Code plugin** that gives Claude full knowledge of the [Hetzner Cloud CLI](https://github.com/hetznercloud/cli) (`hcloud`). Manage your entire Hetzner Cloud infrastructure through natural conversation — servers, networks, DNS, storage, and more.
+[Quick start](#quick-start) · [Install for Codex](#install-for-codex) · [Example prompts](#example-prompts) · [Skills](#skills) · [Workflows](#workflows) · [CLI manual](docs/reference/manual/hcloud.md)
 
----
+## Quick start
 
-## What's Included
+**1. Open the skills in your agent’s workspace.**
 
-### Skills
+```sh
+git clone https://github.com/danjdewhurst/hcloud-skills.git
+cd hcloud-skills
+```
 
-Skills activate automatically when Claude detects a relevant task. No manual invocation needed.
+For Codex, [link the skills](#install-for-codex) after cloning. For other agents with skill discovery, follow their setup instructions for [`skills/`](skills/). You can also ask any agent with file access to read a specific `SKILL.md`. Keep [`docs/`](docs/) alongside [`skills/`](skills/) so the reference links work.
+
+**2. Try a lookup without cloud credentials.**
+
+> Read `skills/hcloud-servers/SKILL.md` and `docs/reference/manual/hcloud_server_create.md`. Draft a command to create an Ubuntu server in Nuremberg. Explain each flag and leave the command unexecuted.
+
+**3. Connect to a project when you’re ready.**
+
+[Set up the CLI](docs/tutorials/setup-hcloud-cli.md), then check the active context in the same terminal your agent uses.
+
+```sh
+hcloud context active
+```
+
+If you set `HCLOUD_TOKEN`, it [takes precedence](docs/reference/configuration.md) over the saved context. Verify which project issued the token before making changes.
+
+## Install for Codex
+
+On macOS or Linux, [clone the repository](#quick-start) and run this from its root. This installs all seven skills for your user across projects.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+target="$HOME/.agents/skills/hcloud"
+if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+  ln -s "$PWD/skills" "$target"
+else
+  echo "Already exists: $target"
+fi
+```
+
+Keep the checkout in place. The link lets [Codex](https://developers.openai.com/codex/skills/) read the skills and their bundled documentation. Run `git pull --ff-only` in the checkout to update them.
+
+Start a new Codex CLI session and type `$hcloud` to see the available skills. Select the server skill and ask it to list the flags for creating a server without running any commands.
+
+## Example prompts
+
+**Trace a failed health check**
+
+> Compare the load balancer’s health check port with the firewall rules on servers labelled `role=web`. Show me any mismatch. Leave the rules unchanged.
+
+**Plan a DNS cutover**
+
+> List the A and AAAA records for `app.example.com` and their TTLs. Draft the commands to point them at `web-02` and the commands to roll back. Don’t run them.
+
+**Review storage before cleanup**
+
+> Which volumes are detached? Group them by location and show the ID, size and labels for each. Flag anything labelled `env=prod` for separate review.
+
+## Skills
 
 | Skill | Coverage |
-|-------|----------|
-| **hcloud-servers** | Server lifecycle, power management, SSH access, rescue mode, backups, snapshots, images, placement groups, ISOs, locations, datacenters |
-| **hcloud-networking** | Networks, subnets, routes, firewalls, floating IPs, primary IPs, load balancers, vSwitch |
-| **hcloud-storage** | Volumes (block storage), storage boxes, subaccounts, snapshots |
-| **hcloud-dns** | DNS zones, RRSets, zone file import/export, TTL, nameservers |
-| **hcloud-security** | SSH keys, TLS certificates (uploaded & managed), protection, reverse DNS, labels |
-| **hcloud-setup** | Installation, shell completion, contexts, config, API tokens, output formatting |
-| **hcloud-reference** | Full index to 260+ bundled CLI reference pages for deep lookups |
+| --- | --- |
+| [Setup](skills/hcloud-setup/SKILL.md) | Installation, contexts, tokens, shell completion and output formats |
+| [Servers](skills/hcloud-servers/SKILL.md) | Server lifecycle, images, backups, rescue mode and placement groups |
+| [Networking](skills/hcloud-networking/SKILL.md) | Private networks, routes, firewalls, IPs and load balancers |
+| [Storage](skills/hcloud-storage/SKILL.md) | Volumes, Storage Boxes, subaccounts and snapshots |
+| [DNS](skills/hcloud-dns/SKILL.md) | Zones, record sets, TTLs and zone file imports and exports |
+| [Security](skills/hcloud-security/SKILL.md) | SSH keys, TLS certificates, resource protection and reverse DNS |
+| [Reference](skills/hcloud-reference/SKILL.md) | Index to 263 bundled [CLI manual pages](docs/reference/manual/) for local lookups |
 
-### Slash Commands
+## Workflows
 
-| Command | Description |
-|---------|-------------|
-| `/hcloud:hcloud-status` | Scan all resource types and present a summary of your infrastructure |
-| `/hcloud:hcloud-deploy` | Guided interactive server deployment with smart defaults |
-| `/hcloud:hcloud-cleanup` | Find orphaned resources (unattached volumes, unassigned IPs, etc.) and clean up |
+Ask your agent to read a workflow file and follow its steps. Review the project and resource IDs before approving changes.
 
-### Safety Hook
+- [Project inventory](commands/hcloud-status.md) lists resources and flags unused IPs, detached volumes and protected resources.
+- [Server deployment](commands/hcloud-deploy.md) shows the configuration and costs, then asks for approval before creating a billable server.
+- [Resource cleanup](commands/hcloud-cleanup.md) skips protected resources and requests approval for specific IDs before deletion.
 
-The Bash `PreToolUse` hook requests approval for recognised destructive commands, including deletion, server rebuilds, power changes and DNS replacement. If `jq` is unavailable or the input is invalid, it requests manual review of the Bash call.
+<details>
+<summary><strong>Optional Claude Code plugin</strong> · Installation, slash commands and approval hook</summary>
 
-The hook checks literal command text. Complex quoting, aliases, scripts and generated commands can evade detection or cause extra prompts. Keep independent permission rules and cloud resource protection enabled.
+On Claude Code 2.1.275 or later, run this in Claude Code.
 
----
+```text
+/plugin install hcloud --marketplace danjdewhurst/hcloud-skills
+```
 
-## Installation
+On earlier versions, run these commands in your terminal.
 
-### Prerequisites
-
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- [hcloud CLI](https://github.com/hetznercloud/cli) installed and configured with at least one context
-- Bash and `jq` available on the Claude Code process PATH
-
-### Install the Plugin
-
-```bash
+```sh
 claude plugin marketplace add danjdewhurst/hcloud-skills
 claude plugin install hcloud@hcloud-skills
 ```
 
-Restart Claude Code to load the plugin.
+Start a new session to use the plugin commands.
 
-### Verify
+- `/hcloud:hcloud-status` for project inventory
+- `/hcloud:hcloud-deploy` for server deployment
+- `/hcloud:hcloud-cleanup` for resource cleanup
 
-Open Claude Code and run:
+Make sure Bash and [`jq`](https://jqlang.org/download/) are on Claude Code’s `PATH`. The [approval hook](hooks/scripts/hcloud-safety.sh) requests confirmation for recognised destructive Bash commands, including server deletion, rebuilds and DNS replacement. Missing `jq` or invalid input triggers a manual review request.
 
-```
-/hcloud:hcloud-status
-```
+The hook checks literal command text. Aliases, scripts, complex quoting and generated commands can cause missed or extra prompts. Keep permission rules and cloud resource protection enabled.
 
-You should see a summary of your Hetzner Cloud resources.
-
----
-
-## Usage Examples
-
-**Deploy a server:**
-> "Spin up an Ubuntu server in Nuremberg for a web app"
-
-**Check infrastructure:**
-> `/hcloud:hcloud-status`
-
-**Network setup:**
-> "Create a private network 10.0.0.0/16 with a cloud subnet, then attach my web servers to it"
-
-**DNS management:**
-> "Set up DNS for example.com — add A records pointing to my server's IP"
-
-**Load balancing:**
-> "Create a load balancer with HTTP health checks targeting my servers labeled role=web"
-
-**Clean up:**
-> `/hcloud:hcloud-cleanup`
-
----
-
-## What Claude Can Do
-
-With this plugin, Claude has a bundled command reference for `hcloud` v1.72.1 — no internet lookup needed. It can:
-
-- Create and manage servers, networks, firewalls, volumes, DNS zones, load balancers, and more
-- Handle complex multi-step operations (deploy server + attach network + configure firewall + set DNS)
-- Use JSON output and `jq` for programmatic workflows
-- Reference the full bundled CLI manual for obscure flags or edge cases
-- Request confirmation for recognised destructive Bash commands
-
----
-
-## Project Structure
-
-```
-hcloud-skills/
-├── .claude-plugin/
-│   └── plugin.json          # Plugin manifest
-├── skills/
-│   ├── hcloud-servers/      # Compute & server management
-│   ├── hcloud-networking/   # Networks, firewalls, IPs, load balancers
-│   ├── hcloud-storage/      # Volumes & storage boxes
-│   ├── hcloud-dns/          # DNS zones & records
-│   ├── hcloud-security/     # SSH keys, certs, protection, labels
-│   ├── hcloud-setup/        # Installation & configuration
-│   └── hcloud-reference/    # Full CLI reference index
-├── commands/
-│   ├── hcloud-status.md     # Infrastructure overview
-│   ├── hcloud-deploy.md     # Guided deployment
-│   └── hcloud-cleanup.md    # Resource cleanup
-├── hooks/
-│   ├── hooks.json           # Hook configuration
-│   └── scripts/
-│       └── hcloud-safety.sh # Destructive operation warnings
-└── docs/
-    ├── reference/manual/    # 260+ CLI reference pages
-    ├── tutorials/           # Getting started guides
-    └── guides/              # Usage guides
-```
-
----
+</details>
 
 ## Contributing
 
-Contributions are welcome! If you find a missing command, incorrect flag, or want to add a new workflow:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+Edit a [skill](skills/) or [workflow](commands/) in Markdown. No build step is required. Include a sample prompt and the expected result in your pull request.
 
 Run the offline checks with Python 3, Bash, jq and ShellCheck installed.
 
@@ -153,12 +124,4 @@ For a release, install hcloud v1.72.1 and run `CHECK_HCLOUD_HELP=1 python3 -B -m
 
 ---
 
-## Acknowledgements
-
-The bundled CLI reference documentation in `docs/` is derived from the [hcloud CLI](https://github.com/hetznercloud/cli) project by [Hetzner Cloud GmbH](https://www.hetzner.com/cloud), used under the [MIT License](docs/LICENSE).
-
----
-
-## License
-
-[MIT](LICENSE) &copy; [Daniel Dewhurst](https://github.com/danjdewhurst)
+[MIT](LICENSE) © [Daniel Dewhurst](https://github.com/danjdewhurst) · The [bundled documentation](docs/) comes from [Hetzner Cloud’s CLI](https://github.com/hetznercloud/cli) under its [MIT licence](docs/LICENSE).

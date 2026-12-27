@@ -124,9 +124,21 @@ hcloud volume disable-protection <volume> delete
 
 ## Storage Boxes
 
+### Password handling for Storage Boxes and subaccounts
+
+Have the user create or reset passwords directly in [Hetzner Console](https://console.hetzner.com/)
+where available. Never request passwords in chat or include real passwords in agent tool calls.
+The CLI syntax below is for reference only. The `--password` value is visible in process
+arguments even when read from a shell variable. If the CLI is necessary, the user must run
+it privately on an isolated, trusted host without command logging. Disable shell tracing,
+read the password with a hidden prompt and clear the variable afterwards to avoid leaving
+the password in shell history.
+
 ### Create a Storage Box
 
-```bash
+See [password handling](#password-handling-for-storage-boxes-and-subaccounts) before use.
+
+```text
 hcloud storage-box create [options] --name <name> --type <type> --location <location> --password <password>
 ```
 
@@ -207,7 +219,9 @@ Flags:
 
 ### Reset Password
 
-```bash
+See [password handling](#password-handling-for-storage-boxes-and-subaccounts) before use.
+
+```text
 hcloud storage-box reset-password --password <password> <storage-box>
 ```
 
@@ -281,9 +295,18 @@ hcloud storage-box disable-protection <storage-box> delete
 
 ## Storage Box Subaccounts
 
+### Subaccount labels
+
+```text
+hcloud storage-box subaccount add-label [--overwrite] <storage-box> <subaccount> <label>...
+hcloud storage-box subaccount remove-label <storage-box> <subaccount> (--all | <label>...)
+```
+
 ### Create a Subaccount
 
-```bash
+See [password handling](#password-handling-for-storage-boxes-and-subaccounts) before use.
+
+```text
 hcloud storage-box subaccount create [options] --password <password> --home-directory <home-directory> <storage-box>
 ```
 
@@ -364,7 +387,9 @@ Flags:
 
 ### Reset Subaccount Password
 
-```bash
+See [password handling](#password-handling-for-storage-boxes-and-subaccounts) before use.
+
+```text
 hcloud storage-box subaccount reset-password --password <password> <storage-box> <subaccount>
 ```
 

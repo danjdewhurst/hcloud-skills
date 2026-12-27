@@ -9,6 +9,8 @@ hcloud load-balancer create [options] --name <name> --type <type>
 ### Options
 
 ```
+      --primary-ipv4 string   Primary IPv4 (ID or name)
+      --primary-ipv6 string   Primary IPv6 (ID or name)
       --algorithm-type string       Algorithm Type name (round_robin or least_connections)
       --enable-protection strings   Enable protection (delete) (default: none)
   -h, --help                        help for create

@@ -9,6 +9,7 @@ hcloud version
 ### Options
 
 ```
+      --long   Print more version information
   -h, --help   help for version
 ```
 

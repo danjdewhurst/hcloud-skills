@@ -12,8 +12,13 @@ Show a comprehensive overview of the current Hetzner Cloud infrastructure.
    hcloud context active
    ```
 
-2. List all resources using individual commands for a clear summary:
+   Check whether `HCLOUD_TOKEN` is set without displaying it. If set, resolve the override with the user before attributing any results to a project. Confirm the intended project and stop if the scope remains unclear.
+
+2. Run each query with `--context <confirmed-context> -o json`:
    - `hcloud server list`
+   - `hcloud image list --type snapshot`
+   - `hcloud image list --type backup`
+   - `hcloud iso list --type private`
    - `hcloud network list`
    - `hcloud firewall list`
    - `hcloud volume list`
@@ -34,4 +39,4 @@ Show a comprehensive overview of the current Hetzner Cloud infrastructure.
    - Any resources with protection enabled
    - Any notable states or warnings
 
-Run all list commands and present the summary. Skip resource types that return empty results.
+Skip only successful queries that returned an empty list. Report failed or incomplete queries separately with the affected resource type and a redacted reason. Mark the summary as partial if any query failed or returned invalid output. Never count unknown results as zero.

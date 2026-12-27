@@ -5,7 +5,7 @@ description: "Use when the user needs detailed hcloud CLI reference documentatio
 
 # hcloud CLI Reference Documentation Index
 
-Full reference docs for every hcloud CLI command are bundled with this plugin. Read the specific file for detailed flag documentation when the other skills don't have enough detail.
+The bundled command index targets hcloud v1.72.1. Check hcloud.md for global flags, including `--http-timeout`, which older subcommand pages omit. Check local `--help` for other versions. Read the specific file for detailed flag documentation when the other skills don't have enough detail.
 
 ## Reference Manual
 
@@ -330,11 +330,13 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 | Subcommand | File |
 |------------|------|
 | `storage-box subaccount` | `hcloud_storage-box_subaccount.md` |
+| `storage-box subaccount add-label` | `hcloud_storage-box_subaccount_add-label.md` |
 | `storage-box subaccount change-home-directory` | `hcloud_storage-box_subaccount_change-home-directory.md` |
 | `storage-box subaccount create` | `hcloud_storage-box_subaccount_create.md` |
 | `storage-box subaccount delete` | `hcloud_storage-box_subaccount_delete.md` |
 | `storage-box subaccount describe` | `hcloud_storage-box_subaccount_describe.md` |
 | `storage-box subaccount list` | `hcloud_storage-box_subaccount_list.md` |
+| `storage-box subaccount remove-label` | `hcloud_storage-box_subaccount_remove-label.md` |
 | `storage-box subaccount reset-password` | `hcloud_storage-box_subaccount_reset-password.md` |
 | `storage-box subaccount update` | `hcloud_storage-box_subaccount_update.md` |
 | `storage-box subaccount update-access-settings` | `hcloud_storage-box_subaccount_update-access-settings.md` |

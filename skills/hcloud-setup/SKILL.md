@@ -9,14 +9,27 @@ description: "Use when the user needs to install, configure, or set up hcloud CL
 
 ### Manual (GitHub Releases)
 
-Download pre-built binaries from [GitHub releases](https://github.com/hetznercloud/cli/releases). Extract and move the binary to a directory in your `PATH`.
+For Linux x86-64, choose a stable [release](https://github.com/hetznercloud/cli/releases).
+Set `HCLOUD_VERSION` to its tag (including `v`) and `HCLOUD_SHA256` to the
+trusted SHA-256 digest for `hcloud-linux-amd64.tar.gz` from that release.
+If you cannot verify the digest, use a package manager instead.
 
-Example for 64-bit Linux:
+Run this in Bash as your normal user. Ensure `$HOME/.local/bin` is on your `PATH`.
 
 ```bash
-curl -sSLO https://github.com/hetznercloud/cli/releases/latest/download/hcloud-linux-amd64.tar.gz
-sudo tar -C /usr/local/bin --no-same-owner -xzf hcloud-linux-amd64.tar.gz hcloud
-rm hcloud-linux-amd64.tar.gz
+(
+  set -eu
+  [[ $HCLOUD_VERSION =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]] || exit 1
+  [[ $HCLOUD_SHA256 =~ ^[[:xdigit:]]{64}$ ]] || exit 1
+  work=$(mktemp -d /tmp/hcloud.XXXXXXXX)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  curl -fsSL --proto '=https' -o archive.tar.gz \
+    "https://github.com/hetznercloud/cli/releases/download/$HCLOUD_VERSION/hcloud-linux-amd64.tar.gz"
+  printf '%s  archive.tar.gz\n' "$HCLOUD_SHA256" | sha256sum --check -
+  tar -xzf archive.tar.gz hcloud
+  install -Dm755 hcloud "$HOME/.local/bin/hcloud"
+)
 ```
 
 ### Go
@@ -51,8 +64,12 @@ Note: The WinGet and Scoop package entries are not maintained by Hetzner.
 
 ### Docker
 
+Use a trusted Docker host. Load `HCLOUD_TOKEN` into the environment through a secret manager.
+Pass only the variable name to keep the value out of process arguments and shell history.
+Docker administrators can still inspect the container environment. Never paste tokens into chat.
+
 ```bash
-docker run --rm -e HCLOUD_TOKEN="<token>" hetznercloud/cli:latest <command>
+docker run --rm -e HCLOUD_TOKEN hetznercloud/cli:latest server list
 ```
 
 To persist configuration, mount the config file:
@@ -170,7 +187,8 @@ hcloud context list [options]
 
 | Flag | Description |
 |------|-------------|
-| `-o, --output stringArray` | Output options: `noheader\|columns=...` |
+| `-o, --output stringArray` | Output options: `noheader\|columns=...\|json\|yaml` |
+| `--allow-sensitive` | Reveals sensitive fields. Never use in agent sessions. |
 
 Available columns: `active`, `name`.
 
@@ -307,6 +325,7 @@ These flags are inherited by all commands:
 | `--endpoint string` | Hetzner Cloud API endpoint | `https://api.hetzner.cloud/v1` |
 | `--hetzner-endpoint string` | Hetzner API endpoint | `https://api.hetzner.com/v1` |
 | `--no-experimental-warnings` | Suppress experimental warnings | |
+| `--http-timeout duration` | HTTP request timeout | `0` (no timeout) |
 | `--poll-interval duration` | Polling interval for action progress | `500ms` |
 | `--quiet` | Only print error messages | |
 
@@ -374,7 +393,7 @@ Use `--help` on any list command to see all available columns.
 ### Print version
 
 ```bash
-hcloud version
+hcloud version [--long]
 ```
 
 ### List all resources

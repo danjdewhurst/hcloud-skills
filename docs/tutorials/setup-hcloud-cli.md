@@ -12,15 +12,27 @@ Before you begin, ensure you have the following:
 
 ### 1.1 Manual installation
 
-You can download pre-built binaries from our [GitHub releases](https://github.com/hetznercloud/cli/releases). 
-Install them by extracting the archive and moving the binary to a directory in your `PATH`.
+For Linux x86-64, choose a stable [release](https://github.com/hetznercloud/cli/releases).
+Set `HCLOUD_VERSION` to its tag (including `v`) and `HCLOUD_SHA256` to the
+trusted SHA-256 digest for `hcloud-linux-amd64.tar.gz` from that release.
+If you cannot verify the digest, use a package manager instead.
 
-On a 64-bit Linux system, it could look something like this:
+Run this in Bash as your normal user. Ensure `$HOME/.local/bin` is on your `PATH`.
 
 ```bash
-curl -sSLO https://github.com/hetznercloud/cli/releases/latest/download/hcloud-linux-amd64.tar.gz
-sudo tar -C /usr/local/bin --no-same-owner -xzf hcloud-linux-amd64.tar.gz hcloud
-rm hcloud-linux-amd64.tar.gz
+(
+  set -eu
+  [[ $HCLOUD_VERSION =~ ^v[0-9]+[.][0-9]+[.][0-9]+$ ]] || exit 1
+  [[ $HCLOUD_SHA256 =~ ^[[:xdigit:]]{64}$ ]] || exit 1
+  work=$(mktemp -d /tmp/hcloud.XXXXXXXX)
+  trap 'rm -rf -- "$work"' EXIT
+  cd "$work"
+  curl -fsSL --proto '=https' -o archive.tar.gz \
+    "https://github.com/hetznercloud/cli/releases/download/$HCLOUD_VERSION/hcloud-linux-amd64.tar.gz"
+  printf '%s  archive.tar.gz\n' "$HCLOUD_SHA256" | sha256sum --check -
+  tar -xzf archive.tar.gz hcloud
+  install -Dm755 hcloud "$HOME/.local/bin/hcloud"
+)
 ```
 
 ### 1.2 Installation using Go
@@ -64,8 +76,12 @@ scoop install hcloud
 
 Instead of installing hcloud on the host, you can also use our docker image at `hetznercloud/cli`.
 
+Use a trusted Docker host. Load `HCLOUD_TOKEN` into the environment through a secret manager.
+Pass only the variable name to keep the value out of process arguments and shell history.
+Docker administrators can still inspect the container environment. Never paste tokens into chat.
+
 ```bash
-docker run --rm -e HCLOUD_TOKEN="<your token>" hetznercloud/cli:latest <command>
+docker run --rm -e HCLOUD_TOKEN hetznercloud/cli:latest server list
 ```
 
 If you want to use (and persist) your configuration, you can mount it to `/config.toml`:

@@ -2,6 +2,12 @@
 
 Reset the password of a Storage Box
 
+> [!WARNING]
+> Use [Hetzner Console](https://console.hetzner.com/) for password entry where available.
+> `--password` exposes the password in process arguments, even with a shell variable.
+> Use the CLI only on an isolated, trusted host with tracing and command logging disabled.
+> Use a hidden prompt to keep the password out of shell history. Never send it to an agent.
+
 ```
 hcloud storage-box reset-password --password <password> <storage-box>
 ```

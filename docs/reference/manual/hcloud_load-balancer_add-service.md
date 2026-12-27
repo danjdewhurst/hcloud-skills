@@ -9,6 +9,7 @@ hcloud load-balancer add-service [options] (--protocol http | --protocol tcp --l
 ### Options
 
 ```
+      --http-timeout-idle duration   HTTP idle timeout (30s to 300s)
       --destination-port int                     Destination port of the service on the targets
       --health-check-http-domain string          The domain we request when performing a http health check
       --health-check-http-path string            The path we request when performing a http health check

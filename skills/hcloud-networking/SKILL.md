@@ -355,6 +355,7 @@ hcloud primary-ip create --type <ipv4|ipv6> --name <name>
 | `--type` | IP type: `ipv4` or `ipv6` (required) |
 | `--name` | Primary IP name (required) |
 | `--location` | Location (ID or name) |
+| `--assignee-type` | Specify explicitly with `--assignee-id` |
 | `--assignee-id` | Assignee (usually a server) to assign the IP to |
 | `--auto-delete` | Delete the IP when the assigned resource is deleted |
 | `--label` | User-defined labels as `key=value` (repeatable) |
@@ -457,6 +458,8 @@ hcloud load-balancer create --name <name> --type <type>
 | `--location` | Location (ID or name) |
 | `--network` | Network (ID or name) to attach on creation |
 | `--network-zone` | Network zone |
+| `--primary-ipv4` | Primary IPv4 ID or name |
+| `--primary-ipv6` | Primary IPv6 ID or name |
 | `--label` | User-defined labels as `key=value` (repeatable) |
 | `--enable-protection` | Enable protection: `delete` |
 | `-o, --output` | Output options: `json\|yaml` |
@@ -513,6 +516,7 @@ hcloud load-balancer add-service [options] (--protocol http | --protocol tcp --l
 | `--destination-port` | Destination port on targets |
 | `--http-certificates` | IDs or names of certificates (for `https`) |
 | `--http-redirect-http` | Redirect port 80 to port 443 |
+| `--http-timeout-idle` | HTTP idle timeout (30s to 300s) |
 | `--http-sticky-sessions` | Enable sticky sessions |
 | `--http-cookie-name` | Sticky sessions cookie name |
 | `--http-cookie-lifetime` | Sticky sessions cookie lifetime |

@@ -28,13 +28,15 @@ Skills activate automatically when Claude detects a relevant task. No manual inv
 
 | Command | Description |
 |---------|-------------|
-| `/hcloud-status` | Scan all resource types and present a summary of your infrastructure |
-| `/hcloud-deploy` | Guided interactive server deployment with smart defaults |
-| `/hcloud-cleanup` | Find orphaned resources (unattached volumes, unassigned IPs, etc.) and clean up |
+| `/hcloud:hcloud-status` | Scan all resource types and present a summary of your infrastructure |
+| `/hcloud:hcloud-deploy` | Guided interactive server deployment with smart defaults |
+| `/hcloud:hcloud-cleanup` | Find orphaned resources (unattached volumes, unassigned IPs, etc.) and clean up |
 
 ### Safety Hook
 
-A `PreToolUse` hook monitors all Bash commands for destructive `hcloud` operations — `delete`, `poweroff`, `shutdown`, `reset`, `disable-protection`, and more. When detected, it injects a warning into Claude's context so it confirms the action with you before proceeding.
+The Bash `PreToolUse` hook requests approval for recognised destructive commands, including deletion, server rebuilds, power changes and DNS replacement. If `jq` is unavailable or the input is invalid, it requests manual review of the Bash call.
+
+The hook checks literal command text. Complex quoting, aliases, scripts and generated commands can evade detection or cause extra prompts. Keep independent permission rules and cloud resource protection enabled.
 
 ---
 
@@ -44,21 +46,23 @@ A `PreToolUse` hook monitors all Bash commands for destructive `hcloud` operatio
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
 - [hcloud CLI](https://github.com/hetznercloud/cli) installed and configured with at least one context
+- Bash and `jq` available on the Claude Code process PATH
 
 ### Install the Plugin
 
 ```bash
-claude plugin add danjdewhurst/hcloud-skills
+claude plugin marketplace add danjdewhurst/hcloud-skills
+claude plugin install hcloud@hcloud-skills
 ```
 
-That's it. Skills, commands, and the safety hook activate automatically.
+Restart Claude Code to load the plugin.
 
 ### Verify
 
 Open Claude Code and run:
 
 ```
-/hcloud-status
+/hcloud:hcloud-status
 ```
 
 You should see a summary of your Hetzner Cloud resources.
@@ -71,7 +75,7 @@ You should see a summary of your Hetzner Cloud resources.
 > "Spin up an Ubuntu server in Nuremberg for a web app"
 
 **Check infrastructure:**
-> `/hcloud-status`
+> `/hcloud:hcloud-status`
 
 **Network setup:**
 > "Create a private network 10.0.0.0/16 with a cloud subnet, then attach my web servers to it"
@@ -83,19 +87,19 @@ You should see a summary of your Hetzner Cloud resources.
 > "Create a load balancer with HTTP health checks targeting my servers labeled role=web"
 
 **Clean up:**
-> `/hcloud-cleanup`
+> `/hcloud:hcloud-cleanup`
 
 ---
 
 ## What Claude Can Do
 
-With this plugin, Claude has embedded knowledge of **every `hcloud` command, flag, and resource type** — no internet lookup needed. It can:
+With this plugin, Claude has a bundled command reference for `hcloud` v1.72.1 — no internet lookup needed. It can:
 
 - Create and manage servers, networks, firewalls, volumes, DNS zones, load balancers, and more
 - Handle complex multi-step operations (deploy server + attach network + configure firewall + set DNS)
 - Use JSON output and `jq` for programmatic workflows
 - Reference the full bundled CLI manual for obscure flags or edge cases
-- Warn you before any destructive operation touches your infrastructure
+- Request confirmation for recognised destructive Bash commands
 
 ---
 
@@ -138,7 +142,14 @@ Contributions are welcome! If you find a missing command, incorrect flag, or wan
 3. Make your changes
 4. Submit a pull request
 
-The skills are markdown files — no build step required.
+Run the offline checks with Python 3, Bash, jq and ShellCheck installed.
+
+```bash
+shellcheck hooks/scripts/*.sh
+python3 -B -m unittest discover -s tests
+```
+
+For a release, install hcloud v1.72.1 and run `CHECK_HCLOUD_HELP=1 python3 -B -m unittest discover -s tests` to compare the index and flags with local CLI help. The tests use dummy inputs and make no cloud requests.
 
 ---
 

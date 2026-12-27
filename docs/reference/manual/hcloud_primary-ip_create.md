@@ -16,6 +16,7 @@ hcloud primary-ip create [options] --type <ipv4|ipv6> --name <name>
 ### Options
 
 ```
+      --assignee-type string   Specify the assignee type explicitly with --assignee-id
       --assignee-id int             Assignee (usually a Server) to assign Primary IP to
       --auto-delete                 Delete Primary IP if assigned resource is deleted (true, false)
       --datacenter string           Datacenter (name) (deprecated)

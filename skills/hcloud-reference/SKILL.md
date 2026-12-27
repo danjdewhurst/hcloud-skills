@@ -1,11 +1,11 @@
 ---
 name: hcloud-reference
-description: "Use when the user needs detailed hcloud CLI reference documentation beyond what the focused skills provide, or when looking up obscure commands, flags, or advanced usage patterns. This skill provides an index to the full bundled reference manual."
+description: "Use when the user needs detailed hcloud CLI reference documentation beyond what the focused skills provide, or when looking up direct API requests, Inference models and tokens, obscure commands, flags, or advanced usage patterns. This skill provides an index to the full bundled reference manual."
 ---
 
 # hcloud CLI Reference Documentation Index
 
-The bundled command index targets hcloud v1.72.1. Check hcloud.md for global flags, including `--http-timeout`, which older subcommand pages omit. Check local `--help` for other versions. Read the specific file for detailed flag documentation when the other skills don't have enough detail.
+The bundled command index targets hcloud v1.72.1. Check hcloud.md for global flags. Check local `--help` for other versions. Read the specific file for detailed flag documentation when the other skills don't have enough detail.
 
 ## Reference Manual
 
@@ -20,6 +20,15 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 | `hcloud` | `hcloud.md` |
 | `hcloud version` | `hcloud_version.md` |
 | `hcloud completion` | `hcloud_completion.md` |
+
+### Direct API requests
+
+| Command | File |
+|---------|------|
+| `hcloud api` | `hcloud_api.md` |
+
+Use `hcloud api /servers` for a GET request. Pass query parameters with `--value key=value`.
+Before using `--method` for a write, confirm the project, path and intended change. Pass request bodies through stdin with `--data -`.
 
 ### all
 
@@ -125,6 +134,31 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 | `image remove-label` | `hcloud_image_remove-label.md` |
 | `image update` | `hcloud_image_update.md` |
 
+### inference (experimental)
+
+Use `hcloud inference model list` to discover models and `hcloud inference token-type list` to check token types.
+These commands manage access. Keep token values out of chat and logs.
+
+| Subcommand | File |
+|------------|------|
+| `inference` | `hcloud_inference.md` |
+| `inference model` | `hcloud_inference_model.md` |
+| `inference model describe` | `hcloud_inference_model_describe.md` |
+| `inference model list` | `hcloud_inference_model_list.md` |
+| `inference token-type` | `hcloud_inference_token-type.md` |
+| `inference token-type describe` | `hcloud_inference_token-type_describe.md` |
+| `inference token-type list` | `hcloud_inference_token-type_list.md` |
+| `inference token` | `hcloud_inference_token.md` |
+| `inference token add-label` | `hcloud_inference_token_add-label.md` |
+| `inference token create` | `hcloud_inference_token_create.md` |
+| `inference token delete` | `hcloud_inference_token_delete.md` |
+| `inference token describe-model` | `hcloud_inference_token_describe-model.md` |
+| `inference token describe` | `hcloud_inference_token_describe.md` |
+| `inference token list-models` | `hcloud_inference_token_list-models.md` |
+| `inference token list` | `hcloud_inference_token_list.md` |
+| `inference token remove-label` | `hcloud_inference_token_remove-label.md` |
+| `inference token update` | `hcloud_inference_token_update.md` |
+
 ### iso
 
 | Subcommand | File |
@@ -193,6 +227,7 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 | `network enable-protection` | `hcloud_network_enable-protection.md` |
 | `network expose-routes-to-vswitch` | `hcloud_network_expose-routes-to-vswitch.md` |
 | `network list` | `hcloud_network_list.md` |
+| `network list-members` | `hcloud_network_list-members.md` |
 | `network remove-label` | `hcloud_network_remove-label.md` |
 | `network remove-route` | `hcloud_network_remove-route.md` |
 | `network remove-subnet` | `hcloud_network_remove-subnet.md` |
@@ -264,10 +299,12 @@ File naming pattern: `hcloud_<resource>_<subcommand>.md` (e.g., `hcloud_server_c
 | `server request-console` | `hcloud_server_request-console.md` |
 | `server reset` | `hcloud_server_reset.md` |
 | `server reset-password` | `hcloud_server_reset-password.md` |
+| `server screenshot` | `hcloud_server_screenshot.md` |
 | `server set-rdns` | `hcloud_server_set-rdns.md` |
 | `server shutdown` | `hcloud_server_shutdown.md` |
 | `server ssh` | `hcloud_server_ssh.md` |
 | `server update` | `hcloud_server_update.md` |
+| `server vnc-port-forward` | `hcloud_server_vnc-port-forward.md` |
 
 ### server-type
 

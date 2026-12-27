@@ -1,6 +1,6 @@
 ---
 name: hcloud-servers
-description: "Use when the user needs to create, manage, or operate Hetzner Cloud servers, including power management, SSH access, server types, images, snapshots, backups, rescue mode, placement groups, ISOs, or viewing locations and datacenters."
+description: "Use when the user needs to create, manage, or operate Hetzner Cloud servers, including power management, SSH access, VNC console forwarding and screenshots, server types, images, snapshots, backups, rescue mode, placement groups, ISOs, or viewing locations and datacenters."
 ---
 
 # Hetzner Cloud Servers
@@ -42,7 +42,7 @@ Flags:
 hcloud server list [options]
 ```
 
-Columns: id, name, status, type, ipv4, ipv6, location, datacenter, labels, protection, volumes, private_net, placement_group, backup_window, created, age, rescue_enabled, locked, included_traffic, ingoing_traffic, outgoing_traffic, primary_disk_size
+Columns: id, name, status, type, ipv4, ipv6, location, labels, protection, volumes, private_net, placement_group, backup_window, created, age, rescue_enabled, locked, included_traffic, ingoing_traffic, outgoing_traffic, primary_disk_size
 
 Flags:
 - `-l, --selector <label>` - Filter by label selector
@@ -152,6 +152,19 @@ Returns a WebSocket URL and password for VNC console access.
 
 Flags:
 - `-o, --output json|yaml` - Output format
+
+### VNC screenshots and forwarding (experimental)
+
+```bash
+hcloud server screenshot --output console.png <server>
+hcloud server vnc-port-forward --port 5900 <server>
+```
+
+Use `--watch 5s` for repeated screenshots. Add `--overwrite` to replace the same file.
+Check for sensitive console data before sharing a screenshot.
+
+Keep the forward on the default loopback address (`127.0.0.1`). The local VNC server has no password.
+Use `--port 0` to choose a free port. Stop forwarding when finished.
 
 ## Server Modifications
 
@@ -393,7 +406,7 @@ Flags:
 hcloud server-type list [options]
 ```
 
-Columns: name, id, description, cores, cpu_type, architecture, memory, disk, storage_type, category, included_traffic, traffic, deprecated
+Columns: name, id, description, cores, cpu_type, architecture, memory, disk, storage_type, category, included_traffic, traffic, deprecated, location, location_available, location_recommended
 
 Flags:
 - `-l, --selector <label>` - Filter by label selector
@@ -483,7 +496,7 @@ Flags:
 
 ### Datacenters (Deprecated)
 
-Datacenters are deprecated. Use locations instead.
+Use locations instead. The CLI still lists these commands, but Hetzner scheduled the datacenter endpoints for removal after 1 October 2026 (HTTP 410).
 
 ```bash
 hcloud datacenter list [options]
